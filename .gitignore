@@ -1,0 +1,35 @@
+# Artefatos gerados pelo XeLaTeX/latexmk
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.brf
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.ist
+*.log
+*.lof
+*.lol
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# Cache de minted/pygments
+_minted*
+*.pyg
+
+# Saídas finais que podem ser recriadas
+*.pdf

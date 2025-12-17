@@ -1,0 +1,129 @@
+% ---------------------------------------------------------------------------- %
+% Arquivo Mestre - Esqueleto LaTeX ABNT
+% ---------------------------------------------------------------------------- %
+
+\documentclass[12pt, a4paper, oneside]{abntex2}
+
+% --- PACOTES ---
+\usepackage{fontspec}             % Para usar fontes do sistema (com XeLaTeX)
+\setmainfont{Arial}               % Define a fonte principal como Arial
+\usepackage[brazil]{babel}        % Idioma do documento
+\usepackage{graphicx}             % Para incluir imagens
+\usepackage{amsmath, amssymb, amsthm} % Pacotes de matemática
+\usepackage{booktabs, multirow, tabularx} % Para tabelas bonitas
+\usepackage{xcolor}               % Para usar cores
+\usepackage{listings}             % Para blocos de código
+% \usepackage{lipsum}               % Apenas para gerar texto de exemplo
+% \setlipsum{language=brazil}       % Evita aviso de idioma padrão do lipsum
+\usepackage{hyperref}             % Para links clicáveis (melhor ser o último pacote)
+
+% --- CONFIGURAÇÃO DOS PACOTES ---
+
+% --- CUSTOMIZAÇÃO DE ESTILOS ABNTEX2 ---
+% Altera a fonte dos títulos de capítulo, seção e subseção para negrito.
+% Esta é a maneira nativa da classe abntex2, evitando conflitos de pacotes.
+\renewcommand{\ABNTEXchapterfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsectionfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsubsectionfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsubsubsectionfont}{\normalfont\bfseries}
+% --- FIM DA CUSTOMIZAÇÃO ---
+
+% Configuração do listings para código C
+\lstdefinestyle{cstyle}{
+    language=C,
+    backgroundcolor=\color{lightgray!20},
+    commentstyle=\color{green!40!black},
+    keywordstyle=\color{blue},
+    stringstyle=\color{purple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\definecolor{lightgray}{rgb}{0.95,0.95,0.95}
+
+% --- COMANDO PARA DEFINIR O TÍTULO DE FORMA CENTRALIZADA ---
+% Use \definetitle para definir o título do trabalho.
+% Isso garante que o título do sumário seja atualizado automaticamente.
+\newcommand{\definetitle}[1]{
+  \titulo{#1}                % Define o título principal
+  \addto\captionsbrazil{
+    \renewcommand{\contentsname}{#1}  % Define o título do sumário
+  }
+}
+% --- FIM DO COMANDO ---
+
+% --- INFORMAÇÕES DO DOCUMENTO (ABNT) ---
+\definetitle{Funcionamento de uma hardware wallet} % <--- Use este comando para o título
+\autor{Igor Scalzer Ratti}
+\local{Vila Velha - ES}
+\data{\today}
+\instituicao{Nome da Instituição
+  \par
+  Curso de Graduação em Nome do Curso}
+\tipotrabalho{Trabalho de Conclusão de Curso} % Ex: Monografia, Tese, etc.
+\orientador{Prof. Dr. Nome do Orientador}
+
+% --- ESTRUTURA DO DOCUMENTO ---
+
+% ===================== Início do documento =====================
+\begin{document}
+    % ABNT exige folha de rosto, mas não necessariamente a capa.
+    % \imprimircapa % Elemento opcional
+    % \imprimirfolhaderosto
+
+    % Resumo
+    % \begin{resumo}
+    %     Este é o resumo do seu trabalho. \lipsum[1] 
+    %     \vspace{\onelineskip}
+    %     \noindent
+    %     \textbf{Palavras-chave}: Palavra 1. Palavra 2. Palavra 3.
+    % \end{resumo}
+
+    % Abstract (opcional, mas recomendado)
+    % \begin{abstract}
+    %     This is the abstract of your work. \lipsum[1]
+    %     \vspace{\onelineskip}
+    %     \noindent
+    %     \textbf{Keywords}: Keyword 1. Keyword 2. Keyword 3.
+    % \end{abstract}
+    
+    % --- LISTAS (Opcionais) ---
+    % \listadeilustracoes
+    % \listadetabelas
+    % \listadequadros
+    % \listadesiglas
+    % \listadesimbolos
+    
+    
+    % ================= Parte pré-textual ====================
+    \pretextual
+    \tableofcontents* % Sumário (será a página 1, mas o número e o título não aparecem)
+    \thispagestyle{empty} % Remove o número de página APENAS da página do sumário
+    
+    
+    
+    
+    % ================= Textual (seus capítulos) ====================
+    \textual
+
+    \input{sections/01-introducao.tex}
+    \input{sections/02-entropia.tex}
+    
+    
+    
+    % ================= Pós-textual ====================
+    \postextual
+    
+    % Referências bibliográficas
+    \bibliographystyle{abntex2-alf}
+    % \bibliography{bibliography/references}
+
+\end{document}

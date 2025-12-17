@@ -1,0 +1,7 @@
+\chapter{O princípio de tudo: entropia}
+
+Tudo começa com a geração de aleatoriedade, ou seja, entropia. Em termos simples, entropia é uma medida da incerteza ou imprevisibilidade de um sistema. No contexto das hardware wallets, a entropia é crucial para garantir que as chaves privadas geradas sejam verdadeiramente aleatórias e seguras contra ataques.
+
+As hardware wallets utilizam fontes de entropia de alta qualidade, como ruídos térmicos ou elétricos e outros fenômenos físicos imprevisíveis, para gerar números aleatórios, os quais são usados para criar as chaves privadas que controlam o acesso às criptomoedas armazenadas na carteira. A qualidade da entropia é vital, pois qualquer padrão ou previsibilidade na geração de chaves pode comprometer a segurança das chaves.
+
+Nesse documento, a abordagem sera destinada à entropia gerada pelo microcontrolador ESP32, utilizado na hardware wallet desenvolvida. O ESP32 possui um gerador de números aleatórios verdadeiro (\emph{True Random Number Generator} - TRNG) embutido,
